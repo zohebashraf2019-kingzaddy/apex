@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #172c22;
+  --color-forest-2: #1f3a2c;
+  --color-forest-3: #2a4a39;
+  --color-sage: #87966b;
+  --color-sage-light: #b5c09e;
+  --color-sand: #c5a477;
+  --color-sand-light: #e3d2b6;
+  --color-ivory: #f7f5ef;
+  --color-ivory-2: #efebe0;
+  --color-charcoal: #202420;
+  --color-lime: #a6c956;
+
+  --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display Variable", ui-serif, Georgia, serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-ivory text-charcoal font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { background: var(--color-sand); color: var(--color-forest); }
+  :focus-visible { outline: 2px solid var(--color-sand); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .eyebrow { @apply font-display text-[0.72rem] font-bold uppercase tracking-[0.22em]; }
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3.5 font-display text-sm font-bold tracking-wide transition-all duration-300 ease-[var(--ease-soft)] focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-sand text-forest shadow-[0_10px_30px_-12px_rgba(197,164,119,0.7)] hover:-translate-y-0.5 hover:bg-[#d4b68b] hover:shadow-[0_16px_36px_-12px_rgba(197,164,119,0.8)]; }
+  .btn-dark { @apply bg-forest text-ivory hover:-translate-y-0.5 hover:bg-forest-2; }
+  .btn-ghost-light { @apply border border-white/35 text-white backdrop-blur-sm hover:border-white hover:bg-white/10; }
+  .btn-ghost-dark { @apply border border-forest/25 text-forest hover:border-forest hover:bg-forest/5; }
+  .card { @apply rounded-3xl bg-white shadow-[0_1px_0_rgba(23,44,34,0.04),0_20px_50px_-30px_rgba(23,44,34,0.35)]; }
+  .field { @apply w-full rounded-xl border border-forest/15 bg-white px-4 py-3 text-[15px] text-charcoal placeholder:text-charcoal/40 transition focus:border-sage focus:outline-none focus:ring-4 focus:ring-sage/20; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-forest; }
+  .topo-bg {
+    background-image: url("/images/brand/topo.svg");
+    background-size: 900px auto;
+  }
+  .grain::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .prose-apex p { @apply mb-5 leading-relaxed text-charcoal/80; }
+  .prose-apex h2 { @apply mt-10 mb-4 text-2xl font-bold text-forest; }
+  .prose-apex h3 { @apply mt-6 mb-2 text-lg font-bold text-forest; }
+  .prose-apex ul { @apply mb-5 list-disc space-y-1.5 pl-5 text-charcoal/80; }
+  .prose-apex a { @apply font-semibold text-forest underline decoration-sand underline-offset-4; }
+}
+
+@media print {
+  header, footer, nav, .no-print { display: none !important; }
+  body { background: white; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }
